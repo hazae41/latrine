@@ -121,6 +121,14 @@ export class WcPairing extends EventTarget {
     super.addEventListener(type, callback, options)
   }
 
+  override removeEventListener<K extends keyof WcPairingEventMap>(type: K, listener: (e: WcPairingEventMap[K]) => void, options?: EventListenerOptions): void
+
+  override removeEventListener(type: string, callback: (e: Event) => void, options?: EventListenerOptions): void
+
+  override removeEventListener(type: string, callback: (e: Event) => void, options?: EventListenerOptions): void {
+    super.removeEventListener(type, callback, options)
+  }
+
   get closing() {
     return this.channel.closing
   }
