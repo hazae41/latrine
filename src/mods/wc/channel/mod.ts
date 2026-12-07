@@ -1,6 +1,7 @@
 // deno-lint-ignore-file require-await
 
 import { Ciphertext, Envelope, EnvelopeTypeZero, Plaintext } from "@/libs/crypto/mod.ts";
+import { debug } from "@/libs/debug/mod.ts";
 import { SafeJSON } from "@/libs/json/mod.ts";
 import { SafeRpc } from "@/libs/rpc/mod.ts";
 import { IrnSubscriptionPayload } from "@/mods/irn/mod.ts";
@@ -300,13 +301,13 @@ export class WcChannel extends EventTarget {
     const json = new TextDecoder().decode(decrypted.fragment.bytes)
     const data = SafeJSON.parse(json) as RpcMessageInit
 
-    console.log("->", data)
+    debug("->", data)
 
     return data
   }
 
   #encrypt(data: unknown): string {
-    console.log("<-", data)
+    debug("<-", data)
 
     const json = SafeJSON.stringify(data)
 

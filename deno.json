@@ -1,5 +1,12 @@
 {
   "imports": {
     "@/": "./src/"
+  },
+  "compilerOptions": {
+    "lib": [
+      "dom",
+      "es2024",
+      "node"
+    ]
   }
 }
