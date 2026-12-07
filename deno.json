@@ -5,7 +5,7 @@
   "compilerOptions": {
     "lib": [
       "dom",
-      "es2024",
+      "esnext",
       "node"
     ]
   }
